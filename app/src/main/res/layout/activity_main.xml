@@ -11,15 +11,34 @@
         android:layout_height="wrap_content"
         android:text="الحالة: جاهز"
         android:textSize="18sp"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/scanBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="بحث عن الأجهزة (Scan)"
+        android:layout_marginBottom="8dp" />
 
     <EditText
         android:id="@+id/macInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="عنوان MAC (مثال: AA:BB:CC:DD:EE:FF)"
+        android:hint="عنوان MAC (أو اختار من القائمة تحت)"
         android:inputType="text"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginBottom="8dp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:layout_marginBottom="8dp">
+
+        <LinearLayout
+            android:id="@+id/devicesList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
 
     <Button
         android:id="@+id/startBtn"
@@ -39,7 +58,7 @@
         android:id="@+id/logText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="8dp"
         android:textSize="12sp"
         android:text="السجل:" />
 </LinearLayout>
