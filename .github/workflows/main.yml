@@ -25,10 +25,6 @@ jobs:
       - name: Generate Gradle Wrapper
         run: gradle wrapper --gradle-version 8.2
 
-      - name: Fix broken folder name
-        run: |
-          mv "app/src/main/java/com/example/btflo od" "app/src/main/java/com/example/btflood" || true
-
       - name: Build Debug APK
         run: ./gradlew assembleDebug
 
