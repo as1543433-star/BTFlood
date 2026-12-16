@@ -3,35 +3,99 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:background="#F5F8FC"
     android:padding="16dp">
 
+    <!-- شريط الحالة العلوي -->
     <TextView
         android:id="@+id/statusText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="#1565C0"
+        android:padding="12dp"
         android:text="الحالة: جاهز"
-        android:textSize="18sp"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold"
         android:layout_marginBottom="8dp" />
 
-    <Button
-        android:id="@+id/scanBtn"
+    <!-- شريط تقدم البحث -->
+    <ProgressBar
+        android:id="@+id/scanProgress"
+        style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="بحث عن الأجهزة (Scan)"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#1565C0"
+        android:visibility="gone"
         android:layout_marginBottom="8dp" />
+
+    <!-- أزرار البحث -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp">
+
+        <Button
+            android:id="@+id/scanBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:backgroundTint="#1565C0"
+            android:textColor="#FFFFFF"
+            android:text="🔍 بحث"
+            android:layout_marginEnd="4dp" />
+
+        <Button
+            android:id="@+id/stopScanBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:backgroundTint="#90A4AE"
+            android:textColor="#FFFFFF"
+            android:text="⏹ إيقاف البحث"
+            android:enabled="false"
+            android:layout_marginStart="4dp" />
+    </LinearLayout>
+
+    <!-- حقل الـ MAC -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="عنوان MAC للهدف:"
+        android:textColor="#0D47A1"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp" />
 
     <EditText
         android:id="@+id/macInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="عنوان MAC (أو اختار من القائمة تحت)"
+        android:background="#FFFFFF"
+        android:padding="12dp"
+        android:hint="AA:BB:CC:DD:EE:FF"
         android:inputType="text"
-        android:layout_marginBottom="8dp" />
+        android:textColor="#000000"
+        android:textColorHint="#90A4AE"
+        android:layout_marginBottom="12dp" />
+
+    <!-- قائمة الأجهزة -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="📋 الأجهزة المكتشفة (اضغط للاختيار):"
+        android:textColor="#0D47A1"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp" />
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="150dp"
-        android:layout_marginBottom="8dp">
+        android:layout_height="130dp"
+        android:background="#FFFFFF"
+        android:padding="4dp"
+        android:layout_marginBottom="12dp">
 
         <LinearLayout
             android:id="@+id/devicesList"
@@ -40,25 +104,92 @@
             android:orientation="vertical" />
     </ScrollView>
 
-    <Button
-        android:id="@+id/startBtn"
+    <!-- شريط التحكم في عدد الـ Threads (1 إلى 10) -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="بدء الإغراق"
-        android:layout_marginBottom="8dp" />
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="8dp">
 
-    <Button
-        android:id="@+id/stopBtn"
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="قوة الهجوم (Threads): "
+            android:textColor="#0D47A1"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/threadCountText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="5"
+            android:textColor="#1565C0"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <SeekBar
+        android:id="@+id/threadSeekBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="إيقاف الإغراق"
-        android:enabled="false" />
+        android:max="9"
+        android:progress="4"
+        android:progressTint="#1565C0"
+        android:thumbTint="#1565C0"
+        android:layout_marginBottom="12dp" />
 
+    <!-- أزرار البدء والإيقاف -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp">
+
+        <Button
+            android:id="@+id/startBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:backgroundTint="#1565C0"
+            android:textColor="#FFFFFF"
+            android:text="⚡ بدء الإغراق"
+            android:layout_marginEnd="4dp" />
+
+        <Button
+            android:id="@+id/stopBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:backgroundTint="#D32F2F"
+            android:textColor="#FFFFFF"
+            android:text="🛑 إيقاف الإغراق"
+            android:enabled="false"
+            android:layout_marginStart="4dp" />
+    </LinearLayout>
+
+    <!-- السجل -->
     <TextView
-        android:id="@+id/logText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:textSize="12sp"
-        android:text="السجل:" />
+        android:text="📜 السجل المباشر:"
+        android:textColor="#0D47A1"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#FFFFFF"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/logText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="جاهز..."
+            android:textColor="#333333"
+            android:textSize="12sp" />
+    </ScrollView>
 </LinearLayout>
